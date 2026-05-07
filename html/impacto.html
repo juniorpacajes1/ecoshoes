@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Impacto Social | Econsole</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f9f8f4;
+        scroll-behavior: smooth;
+      }
+      @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes zoom-slow {
+        from { transform: scale(1); }
+        to { transform: scale(1.1); }
+      }
+      .animate-fade-in-up { animation: fade-in-up 1s ease-out forwards; }
+      .animate-zoom-slow { animation: zoom-slow 20s infinite alternate ease-in-out; }
+    </style>
+  </head>
+  <body class="bg-[#f9f8f4]">
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+        <a href="../index.html" class="flex items-center space-x-3 group cursor-pointer">
+          <img src="../img/econsole logo.png" alt="logo" class="w-16 h-auto group-hover:scale-105 transition-transform duration-500" />
+          <span class="text-2xl font-black text-[#1f3e33] tracking-tighter uppercase">econsole</span>
+        </a>
+
+        <div class="hidden md:flex space-x-8 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500">
+          <a href="../index.html" class="hover:text-[#1f3e33] transition-colors">Inicio</a>
+          <a href="tienda.html" class="hover:text-[#1f3e33] transition-colors">Tienda</a>
+          <a href="materiales.html" class="hover:text-[#1f3e33] transition-colors">Materiales</a>
+          <a href="#" class="text-[#1f3e33] border-b-2 border-[#b38057] pb-1">Impacto Social</a>
+        </div>
+
+        <div class="flex items-center space-x-5">
+          <a href="carrito.html" class="relative hover:scale-110 transition-transform block">
+            <span class="text-xl text-[#1f3e33]">🛒</span>
+            <span id="cart-count" class="absolute -top-2 -right-2 bg-[#b38057] text-white text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-bold shadow-md">0</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative w-full h-[60vh] flex items-center justify-center overflow-hidden mt-20 bg-[#1f3e33]">
+      <div class="absolute inset-0 z-0">
+        <!-- Reusing an existing image for texture -->
+        <img src="../img/green.png" alt="Bosque" class="w-full h-full object-cover animate-zoom-slow opacity-60" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#1f3e33] via-[#1f3e33]/80 to-[#1f3e33]/30"></div>
+      </div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-6 text-center text-white opacity-0 animate-fade-in-up">
+        <span class="inline-block bg-[#b38057] text-white font-bold tracking-[0.3em] text-[10px] uppercase px-4 py-1 rounded-full mb-6">
+          Más allá de la moda
+        </span>
+        <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6 uppercase">
+          Tu compra<br />salva vidas.
+        </h1>
+        <p class="text-lg md:text-xl font-medium text-white/90 max-w-2xl mx-auto">
+          Destinamos el 5% de cada venta directamente a ONGs enfocadas en restaurar nuestro planeta y proteger a quienes lo habitan.
+        </p>
+      </div>
+    </header>
+
+    <!-- The 5% Promise -->
+    <section class="py-24 bg-white">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <h2 class="text-[#1f3e33] font-black text-2xl md:text-3xl uppercase tracking-[0.2em] mb-8">
+          ¿A dónde va el 5%?
+        </h2>
+        <div class="w-20 h-1.5 bg-[#b38057] mx-auto mb-8"></div>
+        <p class="text-gray-600 text-lg leading-relaxed font-medium mb-16">
+          Creemos en la transparencia radical. Cuando compras un par de Econsole, sabes exactamente a dónde va el 5% extra. Trabajamos codo a codo con estas cuatro grandes causas.
+        </p>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          
+          <!-- Cause 1 -->
+          <div class="group relative h-[400px] rounded-[2rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+            <img src="../img/green.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 w-full p-10">
+              <span class="text-[#b38057] font-bold text-[10px] uppercase tracking-widest mb-2 block">Medio Ambiente</span>
+              <h3 class="text-3xl font-black text-white uppercase tracking-wider mb-4">Reforestación Activa</h3>
+              <p class="text-white/80 font-medium text-sm">
+                Plantamos árboles en zonas críticas deforestadas para restaurar ecosistemas locales, recuperar biodiversidad y capturar CO2.
+              </p>
+            </div>
+          </div>
+
+          <!-- Cause 2 -->
+          <div class="group relative h-[400px] rounded-[2rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+            <img src="../img/educacionimg.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 w-full p-10">
+              <span class="text-[#b38057] font-bold text-[10px] uppercase tracking-widest mb-2 block">Sociedad</span>
+              <h3 class="text-3xl font-black text-white uppercase tracking-wider mb-4">Educación Infantil</h3>
+              <p class="text-white/80 font-medium text-sm">
+                Financiamos la construcción de escuelas y proveemos material didáctico a niños en comunidades vulnerables.
+              </p>
+            </div>
+          </div>
+
+          <!-- Cause 3 -->
+          <div class="group relative h-[400px] rounded-[2rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+            <img src="../img/aguapotable.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 w-full p-10">
+              <span class="text-[#b38057] font-bold text-[10px] uppercase tracking-widest mb-2 block">Salud Global</span>
+              <h3 class="text-3xl font-black text-white uppercase tracking-wider mb-4">Agua Potable</h3>
+              <p class="text-white/80 font-medium text-sm">
+                Instalamos sistemas de purificación y pozos en áreas rurales que no cuentan con acceso a agua limpia y segura.
+              </p>
+            </div>
+          </div>
+
+          <!-- Cause 4 -->
+          <div class="group relative h-[400px] rounded-[2rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+            <img src="../img/tortuga.png" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 w-full p-10">
+              <span class="text-[#b38057] font-bold text-[10px] uppercase tracking-widest mb-2 block">Vida Marina</span>
+              <h3 class="text-3xl font-black text-white uppercase tracking-wider mb-4">Protección de Océanos</h3>
+              <p class="text-white/80 font-medium text-sm">
+                Apoyamos brigadas de limpieza costera y programas de rescate de vida marina afectada por la contaminación plástica.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-24 bg-[#b38057]">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <p class="text-white text-xl md:text-2xl font-medium italic mb-10 leading-relaxed">
+          "El verdadero lujo no está en lo que cuestan las cosas, sino en el impacto positivo que generan en el mundo y en las personas."
+        </p>
+        <a href="tienda.html" class="inline-block bg-[#1f3e33] text-white px-12 py-5 rounded-full font-bold uppercase text-xs tracking-[0.2em] hover:bg-white hover:text-[#1f3e33] transition-all duration-300 shadow-xl">
+          Empieza a hacer la diferencia
+        </a>
+      </div>
+    </section>
+
+    <script src="../js/footer.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        let carrito = JSON.parse(localStorage.getItem("carritoEconsole")) || [];
+        let totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+        document.getElementById("cart-count").innerText = totalItems;
+      });
+    </script>
+  </body>
+</html>

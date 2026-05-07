@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel de Administración | Econsole</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <style>body { font-family: "Inter", sans-serif; background-color: #f9f8f4; }</style>
+  </head>
+  <body class="bg-[#f9f8f4] min-h-screen">
+    <div id="loadingOverlay" class="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center">
+      <span class="text-4xl animate-bounce mb-4">👟</span>
+      <h2 class="text-xl font-bold text-[#1f3e33] uppercase tracking-widest">Verificando Credenciales...</h2>
+    </div>
+
+    <nav class="w-full bg-[#1f3e33] text-white py-4 shadow-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <a href="../index.html" class="flex items-center space-x-3">
+          <span class="text-xl font-black uppercase tracking-tighter">econsole admin</span>
+        </a>
+        <div class="flex items-center gap-4 text-xs font-bold uppercase tracking-widest">
+          <a href="tienda.html" class="hover:text-[#b38057] transition-colors">Ver Tienda</a>
+          <button id="logoutAdminBtn" class="bg-[#b38057] px-4 py-2 rounded-full hover:bg-white hover:text-[#1f3e33] transition-colors">Salir</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 mt-8">
+      <div class="flex gap-8 border-b border-gray-200">
+        <button id="tab-inventory-btn" class="text-lg font-black uppercase tracking-widest pb-4 text-[#1f3e33] border-b-4 border-[#1f3e33]">Inventario</button>
+        <button id="tab-orders-btn" class="text-lg font-black uppercase tracking-widest pb-4 text-gray-400 hover:text-gray-600 transition-colors">Pedidos</button>
+      </div>
+    </div>
+
+    <!-- SECCIÓN INVENTARIO -->
+    <main id="section-inventory" class="max-w-7xl mx-auto px-6 py-8 flex flex-col lg:flex-row gap-12">
+      <section class="w-full lg:w-1/3">
+        <div class="bg-white p-8 rounded-[2rem] shadow-xl border border-gray-100">
+          <h2 class="text-[#1f3e33] font-black text-xl uppercase mb-6 tracking-widest">Nuevo Producto</h2>
+          <form id="addProductForm" class="space-y-4">
+            <div>
+              <label class="block text-[10px] font-bold text-gray-700 uppercase tracking-widest mb-1">Nombre</label>
+              <input type="text" id="p_name" required class="w-full bg-[#f9f8f4] border border-gray-200 text-sm rounded-xl focus:ring-2 focus:ring-[#b38057] outline-none px-4 py-2 font-medium" placeholder="Ej: Zapatillas Eco">
+            </div>
+            
+            <div>
+              <label class="block text-[10px] font-bold text-gray-700 uppercase tracking-widest mb-1">Descripción</label>
+              <textarea id="p_description" required rows="3" class="w-full bg-[#f9f8f4] border border-gray-200 text-sm rounded-xl focus:ring-2 focus:ring-[#b38057] outline-none px-4 py-2 font-medium" placeholder="Detalles, materiales..."></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] font-bold text-gray-700 uppercase tracking-widest mb-1">Precio (Bs)</label>
+                <input type="number" step="0.01" id="p_price" required class="w-full bg-[#f9f8f4] border border-gray-200 text-sm rounded-xl focus:ring-2 focus:ring-[#b38057] outline-none px-4 py-2 font-medium" placeholder="0.00">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-gray-700 uppercase tracking-widest mb-1">Marca</label>
+                <select id="p_brand" class="w-full bg-[#f9f8f4] border border-gray-200 text-sm rounded-xl focus:ring-2 focus:ring-[#b38057] outline-none px-4 py-2 font-medium">
+                  <option value="econsole">Econsole</option>
+                  <option value="adidas">Adidas</option>
+                  <option value="nike">Nike</option>
+                  <option value="new balance">New Balance</option>
+                  <option value="converse">Converse</option>
+                  <option value="reebok">Reebok</option>
+                  <option value="puma">Puma</option>
+                  <option value="under armour">Under Armour</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-gray-700 uppercase tracking-widest mb-1">Categoría</label>
+              <select id="p_category" class="w-full bg-[#f9f8f4] border border-gray-200 text-sm rounded-xl focus:ring-2 focus:ring-[#b38057] outline-none px-4 py-2 font-medium">
+                <option value="linea-propia">Línea Propia (Econsole)</option>
+                <option value="otras-marcas">Otras Marcas</option>
+                <option value="ediciones-especiales">Ediciones Especiales</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-[10px] font-bold text-gray-700 uppercase tracking-widest mb-1">Insignia (Ej: 🌿 20% Eco)</label>
+              <input type="text" id="p_badge" class="w-full bg-[#f9f8f4] border border-gray-200 text-sm rounded-xl focus:ring-2 focus:ring-[#b38057] outline-none px-4 py-2 font-medium" placeholder="Opcional">
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-gray-700 uppercase tracking-widest mb-1">Stock por Tallas</label>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="flex items-center gap-2 bg-[#f9f8f4] border border-gray-200 rounded-lg px-2 py-1">
+                  <span class="text-xs font-bold text-gray-500 w-6">38</span>
+                  <input type="number" id="s_38" min="0" value="0" class="w-full bg-transparent text-sm focus:outline-none text-center font-bold">
+                </div>
+                <div class="flex items-center gap-2 bg-[#f9f8f4] border border-gray-200 rounded-lg px-2 py-1">
+                  <span class="text-xs font-bold text-gray-500 w-6">39</span>
+                  <input type="number" id="s_39" min="0" value="0" class="w-full bg-transparent text-sm focus:outline-none text-center font-bold">
+                </div>
+                <div class="flex items-center gap-2 bg-[#f9f8f4] border border-gray-200 rounded-lg px-2 py-1">
+                  <span class="text-xs font-bold text-gray-500 w-6">40</span>
+                  <input type="number" id="s_40" min="0" value="0" class="w-full bg-transparent text-sm focus:outline-none text-center font-bold">
+                </div>
+                <div class="flex items-center gap-2 bg-[#f9f8f4] border border-gray-200 rounded-lg px-2 py-1">
+                  <span class="text-xs font-bold text-gray-500 w-6">41</span>
+                  <input type="number" id="s_41" min="0" value="0" class="w-full bg-transparent text-sm focus:outline-none text-center font-bold">
+                </div>
+                <div class="flex items-center gap-2 bg-[#f9f8f4] border border-gray-200 rounded-lg px-2 py-1">
+                  <span class="text-xs font-bold text-gray-500 w-6">42</span>
+                  <input type="number" id="s_42" min="0" value="0" class="w-full bg-transparent text-sm focus:outline-none text-center font-bold">
+                </div>
+                <div class="flex items-center gap-2 bg-[#f9f8f4] border border-gray-200 rounded-lg px-2 py-1">
+                  <span class="text-xs font-bold text-gray-500 w-6">43</span>
+                  <input type="number" id="s_43" min="0" value="0" class="w-full bg-transparent text-sm focus:outline-none text-center font-bold">
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-4 mt-4">
+              <div class="flex items-center gap-3 bg-[#f9f8f4] p-3 rounded-xl border border-gray-200 flex-1">
+                <input type="checkbox" id="p_show_home" class="w-5 h-5 text-[#b38057] rounded focus:ring-[#b38057]">
+                <label class="text-[10px] font-bold text-gray-700 uppercase tracking-widest">Mostrar en Inicio</label>
+              </div>
+              <div class="flex items-center gap-3 bg-[#f9f8f4] p-3 rounded-xl border border-gray-200 flex-1">
+                <input type="checkbox" id="p_is_active" checked class="w-5 h-5 text-[#b38057] rounded focus:ring-[#b38057]">
+                <label class="text-[10px] font-bold text-gray-700 uppercase tracking-widest">Activo en Tienda</label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-gray-700 uppercase tracking-widest mb-1">Imagen Principal</label>
+              <input type="file" id="p_image_file" accept="image/*" required class="w-full bg-[#f9f8f4] border border-gray-200 text-[10px] rounded-xl focus:ring-2 focus:ring-[#b38057] outline-none px-4 py-2 font-medium">
+              <img id="image_preview" class="mt-2 w-full h-32 object-cover rounded-xl border border-gray-200 hidden" />
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-gray-700 uppercase tracking-widest mb-1">Galería Adicional (Max 3 img)</label>
+              <input type="file" id="p_gallery_files" accept="image/*" multiple class="w-full bg-[#f9f8f4] border border-gray-200 text-[10px] rounded-xl focus:ring-2 focus:ring-[#b38057] outline-none px-4 py-2 font-medium">
+              <div id="gallery_preview" class="mt-2 flex gap-2 hidden"></div>
+            </div>
+
+            <div class="flex gap-2">
+              <button type="submit" id="addBtn" class="flex-1 bg-[#1f3e33] text-white py-4 rounded-xl font-bold uppercase text-xs tracking-[0.2em] hover:bg-[#b38057] transition-colors mt-4 shadow-md">
+                Añadir Producto
+              </button>
+              <button type="button" id="cancelEditBtn" class="hidden flex-1 bg-gray-300 text-gray-700 py-4 rounded-xl font-bold uppercase text-xs tracking-[0.2em] hover:bg-gray-400 transition-colors mt-4 shadow-md">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="w-full lg:w-2/3">
+        <h2 class="text-[#1f3e33] font-black text-xl uppercase mb-6 tracking-widest">Catálogo</h2>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <table class="w-full text-left">
+            <thead class="bg-gray-50 text-gray-600 text-xs uppercase tracking-widest">
+              <tr>
+                <th class="p-4">Imagen</th>
+                <th class="p-4">Producto</th>
+                <th class="p-4">Stock Total</th>
+                <th class="p-4">Precio</th>
+                <th class="p-4 text-center">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryList" class="text-sm font-medium text-gray-700 divide-y divide-gray-100"></tbody>
+          </table>
+          <div id="emptyState" class="p-8 text-center text-gray-500 hidden">No hay productos registrados.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SECCIÓN PEDIDOS -->
+    <main id="section-orders" class="max-w-7xl mx-auto px-6 py-8 hidden">
+      <h2 class="text-[#1f3e33] font-black text-2xl uppercase mb-6 tracking-widest">Gestión de Pedidos</h2>
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <table class="w-full text-left">
+          <thead class="bg-gray-50 text-gray-600 text-xs uppercase tracking-widest">
+            <tr>
+              <th class="p-4">Fecha</th>
+              <th class="p-4">ID Pedido</th>
+              <th class="p-4">Cliente / Info</th>
+              <th class="p-4">Total</th>
+              <th class="p-4">Estado</th>
+              <th class="p-4 text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="ordersList" class="text-sm font-medium text-gray-700 divide-y divide-gray-100"></tbody>
+        </table>
+        <div id="emptyOrders" class="p-8 text-center text-gray-500 hidden">No hay pedidos pendientes ni completados.</div>
+      </div>
+    </main>
+
+    <script type="module">
+      import { auth, db } from '../js/firebase-config.js';
+      import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+      import { doc, getDoc, collection, addDoc, getDocs, deleteDoc, updateDoc, serverTimestamp, query, orderBy, increment } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      
+      // Tab Navigation
+      const tabInvBtn = document.getElementById('tab-inventory-btn');
+      const tabOrdBtn = document.getElementById('tab-orders-btn');
+      const secInv = document.getElementById('section-inventory');
+      const secOrd = document.getElementById('section-orders');
+
+      tabInvBtn.addEventListener('click', () => {
+        tabInvBtn.className = "text-lg font-black uppercase tracking-widest pb-4 text-[#1f3e33] border-b-4 border-[#1f3e33]";
+        tabOrdBtn.className = "text-lg font-black uppercase tracking-widest pb-4 text-gray-400 hover:text-gray-600 transition-colors";
+        secInv.classList.remove('hidden');
+        secOrd.classList.add('hidden');
+      });
+
+      tabOrdBtn.addEventListener('click', () => {
+        tabOrdBtn.className = "text-lg font-black uppercase tracking-widest pb-4 text-[#1f3e33] border-b-4 border-[#1f3e33]";
+        tabInvBtn.className = "text-lg font-black uppercase tracking-widest pb-4 text-gray-400 hover:text-gray-600 transition-colors";
+        secOrd.classList.remove('hidden');
+        secInv.classList.add('hidden');
+        loadOrders();
+      });
+
+      // Logout
+      document.getElementById('logoutAdminBtn').addEventListener('click', () => {
+        signOut(auth).then(() => window.location.href = '../index.html');
+      });
+
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) return window.location.href = 'login.html';
+        try {
+          const userDoc = await getDoc(doc(db, "users", user.uid));
+          if (userDoc.exists() && userDoc.data().role === 'admin') {
+            loadingOverlay.style.display = 'none';
+            loadInventory();
+          } else {
+            alert("Acceso denegado.");
+            window.location.href = '../index.html';
+          }
+        } catch (error) { window.location.href = '../index.html'; }
+      });
+
+      // === INVENTARIO ===
+      async function loadInventory() {
+        const list = document.getElementById('inventoryList');
+        list.innerHTML = '';
+        try {
+          const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
+          const snapshot = await getDocs(q);
+          if (snapshot.empty) {
+            document.getElementById('emptyState').classList.remove('hidden');
+            return;
+          }
+          document.getElementById('emptyState').classList.add('hidden');
+          
+          snapshot.forEach((docSnap) => {
+            const d = docSnap.data();
+            const totalStock = (d.stock["38"]||0)+(d.stock["39"]||0)+(d.stock["40"]||0)+(d.stock["41"]||0)+(d.stock["42"]||0)+(d.stock["43"]||0);
+            const tr = document.createElement('tr');
+            tr.className = "hover:bg-gray-50";
+            tr.innerHTML = `
+              <td class="p-4"><img src="${d.image}" class="w-12 h-12 object-cover rounded-md bg-gray-100"></td>
+              <td class="p-4 font-bold text-[#1f3e33]">${d.name} <br><span class="text-[9px] text-gray-400">${d.showOnHome ? '⭐ Portada' : ''}</span></td>
+              <td class="p-4">${totalStock} pares</td>
+              <td class="p-4 text-[#b38057] font-bold">Bs. ${d.price}</td>
+              <td class="p-4 text-center">
+                <button class="edit-btn text-blue-500 bg-blue-50 px-3 py-1 rounded-full text-xs font-bold uppercase mb-1 w-full" data-id="${docSnap.id}">Editar</button>
+                <button class="delete-btn text-red-500 bg-red-50 px-3 py-1 rounded-full text-xs font-bold uppercase w-full" data-id="${docSnap.id}">Borrar</button>
+              </td>
+            `;
+            list.appendChild(tr);
+          });
+
+          document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+              if (confirm('¿Borrar este producto?')) {
+                await deleteDoc(doc(db, "products", e.target.dataset.id));
+                loadInventory();
+              }
+            });
+          });
+
+          document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+              const pId = e.target.dataset.id;
+              const pDoc = await getDoc(doc(db, "products", pId));
+              if (pDoc.exists()) {
+                const data = pDoc.data();
+                editingProductId = pId;
+                
+                document.getElementById('p_name').value = data.name || '';
+                document.getElementById('p_description').value = data.description || '';
+                document.getElementById('p_price').value = data.price || 0;
+                document.getElementById('p_brand').value = data.brand || 'econsole';
+                document.getElementById('p_category').value = data.category || 'linea-propia';
+                document.getElementById('p_badge').value = data.badge || '';
+                
+                document.getElementById('s_38').value = data.stock ? (data.stock["38"] || 0) : 0;
+                document.getElementById('s_39').value = data.stock ? (data.stock["39"] || 0) : 0;
+                document.getElementById('s_40').value = data.stock ? (data.stock["40"] || 0) : 0;
+                document.getElementById('s_41').value = data.stock ? (data.stock["41"] || 0) : 0;
+                document.getElementById('s_42').value = data.stock ? (data.stock["42"] || 0) : 0;
+                document.getElementById('s_43').value = data.stock ? (data.stock["43"] || 0) : 0;
+
+                document.getElementById('p_show_home').checked = !!data.showOnHome;
+                document.getElementById('p_is_active').checked = data.isActive !== false; // Default to true if missing
+
+                // Optional: For images, we don't force re-upload unless they select new ones.
+                // Keep the old ones in memory if they don't change them.
+                mainBase64 = data.image || "";
+                galleryBase64 = data.gallery || [];
+                
+                if (mainBase64) {
+                  const prev = document.getElementById('image_preview');
+                  prev.src = mainBase64;
+                  prev.classList.remove('hidden');
+                  document.getElementById('p_image_file').removeAttribute('required'); // no longer required in edit
+                }
+                
+                if (galleryBase64.length > 0) {
+                  const prev = document.getElementById('gallery_preview');
+                  prev.innerHTML = '';
+                  galleryBase64.forEach(img => prev.innerHTML += `<img src="${img}" class="w-16 h-16 object-cover rounded-md">`);
+                  prev.classList.remove('hidden');
+                }
+
+                document.getElementById('addBtn').textContent = 'Actualizar Producto';
+                document.getElementById('cancelEditBtn').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            });
+          });
+        } catch (error) { console.error(error); }
+      }
+      
+      let editingProductId = null;
+      
+      document.getElementById('cancelEditBtn').addEventListener('click', () => {
+        editingProductId = null;
+        document.getElementById('addProductForm').reset();
+        document.getElementById('addBtn').textContent = 'Añadir Producto';
+        document.getElementById('cancelEditBtn').classList.add('hidden');
+        document.getElementById('p_image_file').setAttribute('required', 'true');
+        document.getElementById('image_preview').classList.add('hidden');
+        document.getElementById('gallery_preview').classList.add('hidden');
+        mainBase64 = "";
+        galleryBase64 = [];
+      });
+
+      // Base64 Images
+      let mainBase64 = "";
+      document.getElementById('p_image_file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (file.size > 1024 * 1024) return alert("Máximo 1MB por imagen.");
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          mainBase64 = ev.target.result;
+          const prev = document.getElementById('image_preview');
+          prev.src = mainBase64;
+          prev.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      let galleryBase64 = [];
+      document.getElementById('p_gallery_files').addEventListener('change', (e) => {
+        const files = Array.from(e.target.files).slice(0, 3);
+        galleryBase64 = [];
+        const prev = document.getElementById('gallery_preview');
+        prev.innerHTML = '';
+        prev.classList.remove('hidden');
+        files.forEach(file => {
+          if (file.size > 1024 * 1024) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            galleryBase64.push(ev.target.result);
+            prev.innerHTML += `<img src="${ev.target.result}" class="w-16 h-16 object-cover rounded-md">`;
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      // Submit Product
+      document.getElementById('addProductForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!mainBase64) return alert("Selecciona la imagen principal.");
+        const btn = document.getElementById('addBtn');
+        btn.disabled = true; btn.textContent = 'Guardando...';
+
+        const stock = {
+          "38": parseInt(document.getElementById('s_38').value)||0,
+          "39": parseInt(document.getElementById('s_39').value)||0,
+          "40": parseInt(document.getElementById('s_40').value)||0,
+          "41": parseInt(document.getElementById('s_41').value)||0,
+          "42": parseInt(document.getElementById('s_42').value)||0,
+          "43": parseInt(document.getElementById('s_43').value)||0,
+        };
+
+        const data = {
+          name: document.getElementById('p_name').value,
+          description: document.getElementById('p_description').value,
+          price: parseFloat(document.getElementById('p_price').value),
+          brand: document.getElementById('p_brand').value,
+          category: document.getElementById('p_category').value,
+          badge: document.getElementById('p_badge').value,
+          stock: stock,
+          showOnHome: document.getElementById('p_show_home').checked,
+          isActive: document.getElementById('p_is_active').checked,
+          image: mainBase64,
+          gallery: galleryBase64,
+          updatedAt: serverTimestamp()
+        };
+
+        try {
+          if (editingProductId) {
+            await updateDoc(doc(db, "products", editingProductId), data);
+          } else {
+            data.createdAt = serverTimestamp();
+            await addDoc(collection(db, "products"), data);
+          }
+
+          document.getElementById('cancelEditBtn').click(); // Reuse cancel logic to reset
+          loadInventory();
+        } catch (error) { alert("Error al guardar: " + error.message); } 
+        finally { btn.disabled = false; btn.textContent = editingProductId ? 'Actualizar Producto' : 'Añadir Producto'; }
+      });
+
+      // === PEDIDOS ===
+      async function loadOrders() {
+        const list = document.getElementById('ordersList');
+        list.innerHTML = '';
+        try {
+          const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+          const snapshot = await getDocs(q);
+          if (snapshot.empty) {
+            document.getElementById('emptyOrders').classList.remove('hidden');
+            return;
+          }
+          document.getElementById('emptyOrders').classList.add('hidden');
+          
+          snapshot.forEach((docSnap) => {
+            const o = docSnap.data();
+            const dateStr = o.createdAt ? o.createdAt.toDate().toLocaleDateString() : 'Nuevo';
+            
+            let statusHtml = '';
+            if (o.status === 'pending') statusHtml = '<span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Pendiente</span>';
+            else if (o.status === 'completed') statusHtml = '<span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Aprobado</span>';
+            else statusHtml = '<span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase">Rechazado</span>';
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td class="p-4 text-xs">${dateStr}</td>
+              <td class="p-4 text-[10px] font-mono text-gray-500">${docSnap.id}</td>
+              <td class="p-4 text-xs">
+                <b>${o.userEmail || 'Cliente'}</b><br>
+                ${o.items.length} zapatos
+              </td>
+              <td class="p-4 text-[#1f3e33] font-black">Bs. ${o.total.toFixed(2)}</td>
+              <td class="p-4">${statusHtml}</td>
+              <td class="p-4 text-center">
+                ${o.status === 'pending' ? `
+                  <button class="approve-btn bg-[#1f3e33] text-white px-3 py-1 rounded-lg text-[10px] font-bold uppercase hover:bg-green-700 mb-1" data-id="${docSnap.id}">✓ Aprobar</button>
+                  <button class="reject-btn bg-red-100 text-red-700 px-3 py-1 rounded-lg text-[10px] font-bold uppercase hover:bg-red-200" data-id="${docSnap.id}">✕ Rechazar</button>
+                ` : '<span class="text-xs text-gray-400">Finalizado</span>'}
+              </td>
+            `;
+            list.appendChild(tr);
+          });
+
+          // Aprobar
+          document.querySelectorAll('.approve-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+              if (confirm('¿Aprobar el pago y finalizar pedido?')) {
+                await updateDoc(doc(db, "orders", e.target.dataset.id), { status: 'completed' });
+                loadOrders();
+              }
+            });
+          });
+
+          // Rechazar
+          document.querySelectorAll('.reject-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+              if (confirm('¿Rechazar pedido? Los zapatos volverán al stock.')) {
+                const orderId = e.target.dataset.id;
+                const orderDoc = await getDoc(doc(db, "orders", orderId));
+                if (orderDoc.exists()) {
+                  const items = orderDoc.data().items;
+                  // Devolver stock
+                  for (let item of items) {
+                    const productRef = doc(db, "products", item.productId);
+                    const pDoc = await getDoc(productRef);
+                    if(pDoc.exists()){
+                      let currentStock = pDoc.data().stock;
+                      currentStock[item.size] = (currentStock[item.size] || 0) + item.cantidad;
+                      await updateDoc(productRef, { stock: currentStock });
+                    }
+                  }
+                  await updateDoc(doc(db, "orders", orderId), { status: 'rejected' });
+                  loadOrders();
+                }
+              }
+            });
+          });
+        } catch (error) { console.error(error); }
+      }
+    </script>
+  </body>
+</html>

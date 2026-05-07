@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalle de Producto | Econsole</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+
+    <style>
+      body { font-family: "Inter", sans-serif; background-color: #f9f8f4; scroll-behavior: smooth; }
+      @keyframes fade-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+      .animate-fade-in { animation: fade-in 0.8s ease-out forwards; }
+      
+      #toast { visibility: hidden; min-width: 250px; background-color: #1f3e33; color: #fff; text-align: center; border-radius: 8px; padding: 16px; position: fixed; z-index: 100; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 14px; font-weight: bold; box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2); }
+      #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+      @keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+      @keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
+
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: #f1f1f1; }
+      ::-webkit-scrollbar-thumb { background: #b38057; border-radius: 10px; }
+    </style>
+  </head>
+  <body class="bg-[#f9f8f4]">
+    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+        <a href="../index.html" class="flex items-center space-x-3 group cursor-pointer">
+          <img src="../img/econsole logo.png" alt="logo" class="w-16 h-auto group-hover:scale-105 transition-transform duration-500" />
+          <span class="text-2xl font-black text-[#1f3e33] tracking-tighter uppercase">econsole</span>
+        </a>
+
+        <div class="hidden md:flex space-x-8 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500">
+          <a href="../index.html" class="hover:text-[#1f3e33] transition-colors">Inicio</a>
+          <a href="tienda.html" class="hover:text-[#1f3e33] transition-colors text-[#1f3e33] border-b-2 border-[#b38057] pb-1">Tienda</a>
+          <a href="materiales.html" class="hover:text-[#1f3e33] transition-colors">Materiales</a>
+          <a href="impacto.html" class="hover:text-[#1f3e33] transition-colors">Impacto Social</a>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <a href="carrito.html" class="relative hover:scale-110 transition-transform block p-2">
+            <span class="text-xl text-[#1f3e33]">🛒</span>
+            <span id="cart-count" class="cart-counter absolute top-0 right-0 bg-[#b38057] text-white text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-bold shadow-md">0</span>
+          </a>
+
+          <!-- Hamburger -->
+          <button id="menu-toggle" class="md:hidden flex flex-col gap-1 p-2 focus:outline-none">
+            <span class="w-6 h-0.5 bg-[#1f3e33] transition-all"></span>
+            <span class="w-6 h-0.5 bg-[#1f3e33] transition-all"></span>
+            <span class="w-6 h-0.5 bg-[#1f3e33] transition-all"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-white transform translate-x-full transition-transform duration-500 ease-in-out md:hidden">
+      <div class="flex flex-col h-full p-8">
+        <div class="flex justify-between items-center mb-16">
+          <span class="text-2xl font-black text-[#1f3e33] uppercase">Menu</span>
+          <button id="menu-close" class="text-4xl text-[#1f3e33] focus:outline-none">&times;</button>
+        </div>
+        <nav class="flex flex-col space-y-8 text-3xl font-black text-[#1f3e33] uppercase tracking-tighter">
+          <a href="../index.html" class="hover:text-[#b38057] transition-colors border-b border-gray-100 pb-4">Inicio</a>
+          <a href="tienda.html" class="hover:text-[#b38057] transition-colors border-b border-gray-100 pb-4">Tienda</a>
+          <a href="materiales.html" class="hover:text-[#b38057] transition-colors border-b border-gray-100 pb-4">Materiales</a>
+          <a href="impacto.html" class="hover:text-[#b38057] transition-colors border-b border-gray-100 pb-4">Impacto Social</a>
+        </nav>
+      </div>
+    </div>
+
+    <div id="loading" class="min-h-screen flex items-center justify-center pt-20">
+      <span class="text-4xl animate-bounce mb-4">👟</span>
+    </div>
+
+    <main id="product-content" class="mt-28 max-w-7xl mx-auto px-6 pb-20 animate-fade-in hidden">
+      <div class="flex items-center space-x-2 text-xs font-bold uppercase tracking-widest text-gray-400 mb-8">
+        <a href="../index.html" class="hover:text-[#b38057]">Inicio</a><span>/</span>
+        <a href="tienda.html" class="hover:text-[#b38057]">Tienda</a><span>/</span>
+        <span id="bc-brand" class="hover:text-[#b38057] capitalize"></span><span>/</span>
+        <span id="bc-name" class="text-[#1f3e33]"></span>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-12">
+        <div class="w-full lg:w-3/5 flex flex-col gap-4">
+          <div class="w-full aspect-square bg-gray-100 rounded-3xl overflow-hidden flex items-center justify-center relative shadow-sm border border-gray-100">
+            <div id="badge-container" class="absolute top-6 left-6 z-10 flex flex-col gap-2"></div>
+            <img id="main-image" src="" class="w-full h-full object-cover transition-all duration-300" />
+          </div>
+          
+          <div id="gallery-container" class="grid grid-cols-4 gap-4"></div>
+        </div>
+
+        <div class="w-full lg:w-2/5">
+          <div class="sticky top-32">
+            <p id="prod-brand" class="text-[#b38057] font-bold text-xs uppercase tracking-widest mb-2 capitalize"></p>
+            <h1 id="prod-name" class="text-3xl md:text-4xl font-black text-[#1f3e33] uppercase leading-tight mb-4"></h1>
+            
+            <div class="flex items-end gap-4 mb-6 pb-6 border-b border-gray-200">
+              <p id="prod-price" class="text-3xl font-black text-[#1f3e33]"></p>
+            </div>
+
+            <div class="mb-8">
+              <div class="flex justify-between items-center mb-3">
+                <p class="text-xs font-bold text-[#1f3e33] uppercase tracking-widest">Talla (EU) <span id="size-warning" class="text-red-500 hidden ml-2">* Selecciona una talla</span></p>
+              </div>
+              <div id="sizes-container" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
+            </div>
+
+            <div class="flex gap-4 mb-8">
+              <div class="flex items-center border border-gray-200 rounded-xl px-2 bg-white">
+                <button onclick="changeQty(-1)" class="w-10 h-12 text-gray-500 hover:text-[#1f3e33] font-bold text-xl">-</button>
+                <input type="number" id="qty" value="1" min="1" class="w-12 h-12 text-center text-sm font-bold text-[#1f3e33] outline-none bg-transparent" readonly />
+                <button onclick="changeQty(1)" class="w-10 h-12 text-gray-500 hover:text-[#1f3e33] font-bold text-xl">+</button>
+              </div>
+              <button id="add-to-cart-btn" class="flex-1 bg-[#1f3e33] text-white py-4 rounded-xl font-bold uppercase text-xs tracking-[0.2em] hover:bg-[#b38057] transition-all transform hover:-translate-y-1 shadow-lg">
+                Añadir al Carrito
+              </button>
+            </div>
+
+            <div class="prose prose-sm text-gray-600 mb-8 font-medium leading-relaxed">
+              <p id="prod-desc"></p>
+            </div>
+            
+            <div class="flex items-center gap-3 p-4 bg-[#f5f2eb] rounded-xl text-[#b38057] text-sm font-bold">
+              <span>🤝</span><p>El 5% de esta compra se destinará a ONGs aliadas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comentarios -->
+      <div class="mt-20 border-t border-gray-200 pt-10">
+        <h2 class="text-2xl font-black text-[#1f3e33] uppercase mb-6">Comentarios y Reseñas</h2>
+        
+        <div id="comments-list" class="space-y-6 mb-10">
+          <!-- Dinamico -->
+        </div>
+
+        <div id="comment-form-container" class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hidden">
+          <h3 class="text-sm font-bold text-[#1f3e33] uppercase mb-4">Deja tu opinión</h3>
+          <textarea id="comment-text" rows="3" class="w-full bg-[#f9f8f4] border border-gray-200 rounded-xl p-4 text-sm focus:outline-none focus:border-[#b38057] mb-3" placeholder="¿Qué te pareció el zapato?"></textarea>
+          <button id="submit-comment" class="bg-[#1f3e33] text-white px-6 py-2 rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-[#b38057]">Enviar</button>
+        </div>
+        <p id="login-to-comment" class="text-sm text-gray-500 italic mt-4">Inicia sesión para dejar un comentario.</p>
+      </div>
+    </main>
+
+    <section class="py-16 bg-white border-y border-gray-100 hidden" id="recommendations-section">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-[#1f3e33] font-black text-2xl uppercase tracking-[0.2em] mb-10 text-center md:text-left">Podría Interesarte</h2>
+        <div id="recommendations-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <div id="toast">¡Añadido!</div>
+
+    <script type="module">
+      import { auth, db } from '../js/firebase-config.js';
+      import { doc, getDoc, collection, getDocs, query, limit, where, addDoc, serverTimestamp, orderBy } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+      import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+
+      window.changeQty = function(amount) {
+        const input = document.getElementById('qty');
+        let val = parseInt(input.value) + amount;
+        if(val < 1) val = 1;
+        input.value = val;
+      }
+
+      let currentProduct = null;
+      let selectedSize = null;
+      let productId = new URLSearchParams(window.location.search).get('id');
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!productId) return window.location.href = 'tienda.html';
+
+        try {
+          const docRef = doc(db, "products", productId);
+          const docSnap = await getDoc(docRef);
+
+          if (!docSnap.exists()) {
+            return window.location.href = 'tienda.html';
+          }
+
+          currentProduct = docSnap.data();
+          if (currentProduct.isActive === false) {
+            return window.location.href = 'tienda.html';
+          }
+
+          const stock = currentProduct.stock || {};
+          const totalStock = (stock["38"]||0) + (stock["39"]||0) + (stock["40"]||0) + (stock["41"]||0) + (stock["42"]||0) + (stock["43"]||0);
+          const isOutOfStock = totalStock === 0;
+
+          document.getElementById('loading').classList.add('hidden');
+          document.getElementById('product-content').classList.remove('hidden');
+
+          document.title = `${currentProduct.name} | Econsole`;
+          document.getElementById('bc-brand').textContent = currentProduct.brand;
+          document.getElementById('bc-name').textContent = currentProduct.name;
+          
+          document.getElementById('prod-brand').textContent = currentProduct.brand;
+          document.getElementById('prod-name').textContent = currentProduct.name;
+          document.getElementById('prod-price').textContent = `Bs. ${currentProduct.price.toFixed(2)}`;
+          document.getElementById('prod-desc').textContent = currentProduct.description || "Sin descripción.";
+
+          if(isOutOfStock) {
+            document.getElementById('badge-container').innerHTML = `<span class="bg-gray-800 text-white text-xs font-bold px-4 py-2 rounded-full uppercase tracking-widest shadow-md">AGOTADO</span>`;
+          } else if(currentProduct.badge) {
+            document.getElementById('badge-container').innerHTML = `<span class="bg-[#1f3e33] text-white text-xs font-bold px-4 py-2 rounded-full uppercase tracking-widest shadow-md">${currentProduct.badge}</span>`;
+          }
+
+          const mainImg = document.getElementById('main-image');
+          mainImg.src = currentProduct.image;
+          if (isOutOfStock) mainImg.classList.add('grayscale', 'opacity-50');
+
+          // Gallery
+          const galContainer = document.getElementById('gallery-container');
+          galContainer.innerHTML = '';
+          const allImages = [currentProduct.image, ...(currentProduct.gallery || [])];
+          
+          allImages.forEach(imgSrc => {
+            const btn = document.createElement('button');
+            btn.className = "aspect-square rounded-2xl bg-gray-100 overflow-hidden border-2 border-transparent hover:border-[#b38057] focus:outline-none focus:border-[#1f3e33] transition-colors";
+            btn.innerHTML = `<img src="${imgSrc}" class="w-full h-full object-cover ${isOutOfStock ? 'grayscale opacity-50' : ''}">`;
+            btn.onclick = () => mainImg.src = imgSrc;
+            galContainer.appendChild(btn);
+          });
+
+          // Sizes
+          const sizesContainer = document.getElementById('sizes-container');
+          ['38','39','40','41','42','43'].forEach(size => {
+            const qty = stock[size] || 0;
+            const btn = document.createElement('button');
+            if (qty > 0) {
+              btn.className = "size-btn border border-gray-200 rounded-lg py-3 text-sm font-bold text-gray-500 hover:border-[#1f3e33] hover:text-[#1f3e33] transition-colors";
+              btn.textContent = size;
+              btn.onclick = () => {
+                document.querySelectorAll('.size-btn').forEach(b => {
+                  b.classList.remove('bg-[#1f3e33]', 'text-white', 'border-[#1f3e33]');
+                  if(b.disabled === false) { b.classList.add('text-gray-500'); }
+                });
+                btn.classList.add('bg-[#1f3e33]', 'text-white', 'border-[#1f3e33]');
+                btn.classList.remove('text-gray-500');
+                selectedSize = size;
+                document.getElementById('size-warning').classList.add('hidden');
+              };
+            } else {
+              btn.className = "border border-gray-100 rounded-lg py-3 text-sm font-bold text-gray-300 cursor-not-allowed bg-gray-50";
+              btn.textContent = size;
+              btn.disabled = true;
+            }
+            sizesContainer.appendChild(btn);
+          });
+
+          if (isOutOfStock) {
+            const addBtn = document.getElementById('add-to-cart-btn');
+            addBtn.disabled = true;
+            addBtn.className = "w-full bg-gray-300 text-gray-500 py-4 rounded-xl font-bold uppercase text-sm tracking-[0.2em] cursor-not-allowed";
+            addBtn.textContent = "AGOTADO";
+            document.getElementById('qty').disabled = true;
+          }
+
+          loadRecommendations();
+          loadComments();
+
+        } catch (error) { console.error(error); }
+      });
+
+      // Add to Cart
+      document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+        if (!selectedSize) {
+          document.getElementById('size-warning').classList.remove('hidden');
+          return;
+        }
+        const qty = parseInt(document.getElementById('qty').value);
+        if(window.agregarAlCarrito) {
+          window.agregarAlCarrito(productId, currentProduct.name, currentProduct.price, currentProduct.image, currentProduct.brand, qty, selectedSize);
+        }
+      });
+
+      // Recommendations
+      async function loadRecommendations() {
+        const grid = document.getElementById('recommendations-grid');
+        try {
+          const q = query(collection(db, "products"), limit(4));
+          const snap = await getDocs(q);
+          if(!snap.empty){
+            document.getElementById('recommendations-section').classList.remove('hidden');
+            snap.forEach(d => {
+              if (d.id === productId) return;
+              const data = d.data();
+              if (data.isActive === false) return;
+              
+              const isRecOutOfStock = data.stock && (
+                (data.stock["38"]||0) + (data.stock["39"]||0) + 
+                (data.stock["40"]||0) + (data.stock["41"]||0) + 
+                (data.stock["42"]||0) + (data.stock["43"]||0)
+              ) === 0;
+
+              const div = document.createElement('div');
+              div.className = "bg-white p-4 rounded-2xl border border-gray-100 hover:shadow-lg transition-shadow cursor-pointer flex flex-col";
+              div.onclick = () => window.location.href = `producto.html?id=${d.id}`;
+              div.innerHTML = `
+                <div class="aspect-square bg-gray-50 rounded-xl overflow-hidden mb-4 relative">
+                  ${isRecOutOfStock ? '<span class="absolute top-2 left-2 bg-gray-800 text-white text-[8px] font-bold px-2 py-1 rounded uppercase tracking-widest shadow-md">AGOTADO</span>' : ''}
+                  <img src="${data.image}" class="w-full h-full object-cover ${isRecOutOfStock ? 'grayscale opacity-50' : ''}">
+                </div>
+                <h3 class="font-bold text-[#1f3e33] text-sm uppercase leading-tight mb-1">${data.name}</h3>
+                <p class="text-[#b38057] font-bold text-sm mt-auto">Bs. ${data.price.toFixed(2)}</p>
+              `;
+              grid.appendChild(div);
+            });
+          }
+        } catch(e) { console.error(e); }
+      }
+
+      // Comments
+      let currentUser = null;
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        if(user) {
+          document.getElementById('comment-form-container').classList.remove('hidden');
+          document.getElementById('login-to-comment').classList.add('hidden');
+        }
+      });
+
+      document.getElementById('submit-comment').addEventListener('click', async () => {
+        const text = document.getElementById('comment-text').value;
+        if(!text) return;
+        try {
+          await addDoc(collection(db, "products", productId, "comments"), {
+            userId: currentUser.uid,
+            email: currentUser.email,
+            text: text,
+            createdAt: serverTimestamp()
+          });
+          document.getElementById('comment-text').value = '';
+          loadComments();
+        } catch(e) { console.error(e); }
+      });
+
+      async function loadComments() {
+        const list = document.getElementById('comments-list');
+        list.innerHTML = '';
+        try {
+          const q = query(collection(db, "products", productId, "comments"), orderBy("createdAt", "desc"));
+          const snap = await getDocs(q);
+          if(snap.empty){
+            list.innerHTML = '<p class="text-sm text-gray-500">Aún no hay comentarios. ¡Sé el primero!</p>';
+            return;
+          }
+          snap.forEach(d => {
+            const c = d.data();
+            const dateStr = c.createdAt ? c.createdAt.toDate().toLocaleDateString() : 'Nuevo';
+            list.innerHTML += `
+              <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex justify-between items-start mb-2">
+                  <p class="font-bold text-[#1f3e33] text-sm">${c.email}</p>
+                  <span class="text-xs text-gray-400">${dateStr}</span>
+                </div>
+                <p class="text-sm text-gray-600">${c.text}</p>
+              </div>
+            `;
+          });
+        } catch(e) { console.error(e); }
+      }
+    </script>
+    <script>
+      // Mobile Nav Logic
+      const menuToggle = document.getElementById('menu-toggle');
+      const menuClose = document.getElementById('menu-close');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      menuToggle?.addEventListener('click', () => mobileMenu.classList.remove('translate-x-full'));
+      menuClose?.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+    </script>
+    <script src="../js/footer.js"></script>
+  </body>
+</html>

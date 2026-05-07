@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Econsole | Camina con Conciencia</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        background-color: #f9f8f4;
+      }
+
+      @keyframes fade-in-up {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes subtle-zoom {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.1);
+        }
+      }
+      .animate-fade-in-up {
+        animation: fade-in-up 1s ease-out forwards;
+      }
+      .animate-subtle-zoom {
+        animation: subtle-zoom 25s infinite alternate ease-in-out;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#f9f8f4]">
+    <nav
+      class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 transition-all duration-300"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center"
+      >
+        <div class="flex items-center space-x-3 group cursor-pointer">
+          <img
+            src="img/econsole logo.png"
+            alt="logo"
+            class="w-16 h-auto group-hover:scale-105 transition-transform duration-500"
+          />
+          <span
+            class="text-2xl font-black text-[#1f3e33] tracking-tighter uppercase"
+            >econsole</span
+          >
+        </div>
+
+        <div
+          class="hidden md:flex space-x-8 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500"
+        >
+          <a href="#" class="text-[#1f3e33] border-b-2 border-[#b38057] pb-1"
+            >Inicio</a
+          >
+          <a
+            href="html/tienda.html"
+            class="hover:text-[#1f3e33] transition-colors"
+            >Tienda</a
+          >
+          <a href="html/materiales.html" class="hover:text-[#1f3e33] transition-colors"
+            >Materiales</a
+          >
+          <a href="html/impacto.html" class="hover:text-[#1f3e33] transition-colors"
+            >Impacto Social</a
+          >
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <a href="html/carrito.html" class="relative hover:scale-110 transition-transform p-2">
+            <span class="text-xl text-[#1f3e33]">🛒</span>
+            <span
+              id="cart-count"
+              class="cart-counter absolute top-0 right-0 bg-[#b38057] text-white text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-bold shadow-md"
+              >0</span
+            >
+          </a>
+          
+          <!-- Hamburger -->
+          <button id="menu-toggle" class="md:hidden flex flex-col gap-1 p-2 focus:outline-none">
+            <span class="w-6 h-0.5 bg-[#1f3e33] transition-all"></span>
+            <span class="w-6 h-0.5 bg-[#1f3e33] transition-all"></span>
+            <span class="w-6 h-0.5 bg-[#1f3e33] transition-all"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-white transform translate-x-full transition-transform duration-500 ease-in-out md:hidden">
+      <div class="flex flex-col h-full p-8">
+        <div class="flex justify-between items-center mb-16">
+          <span class="text-2xl font-black text-[#1f3e33] uppercase">Menu</span>
+          <button id="menu-close" class="text-4xl text-[#1f3e33] focus:outline-none">&times;</button>
+        </div>
+        <nav class="flex flex-col space-y-8 text-3xl font-black text-[#1f3e33] uppercase tracking-tighter">
+          <a href="index.html" class="hover:text-[#b38057] transition-colors border-b border-gray-100 pb-4">Inicio</a>
+          <a href="html/tienda.html" class="hover:text-[#b38057] transition-colors border-b border-gray-100 pb-4">Tienda</a>
+          <a href="html/materiales.html" class="hover:text-[#b38057] transition-colors border-b border-gray-100 pb-4">Materiales</a>
+          <a href="html/impacto.html" class="hover:text-[#b38057] transition-colors border-b border-gray-100 pb-4">Impacto Social</a>
+        </nav>
+        <div class="mt-auto pt-8">
+          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">Conecta con nosotros</p>
+          <div class="flex gap-4">
+            <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">📱</div>
+            <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">📸</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header
+      class="relative w-full h-[85vh] flex items-center overflow-hidden mt-20 bg-white"
+    >
+      <div class="absolute inset-0 z-0">
+        <img
+          src="img/Portada.png"
+          alt="Fondo"
+          class="w-full h-full object-cover animate-subtle-zoom"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-white/90 via-white/50 to-transparent"
+        ></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
+        <div class="max-w-2xl opacity-0 animate-fade-in-up">
+          <span
+            class="inline-block bg-[#b38057]/10 text-[#b38057] font-bold tracking-[0.3em] text-[10px] uppercase px-4 py-1 rounded-full mb-6"
+          >
+            Ingeniería Sustentable
+          </span>
+          <h1
+            class="text-6xl md:text-7xl font-black text-[#1f3e33] leading-[1.1] mb-6"
+          >
+            Camina con <br /><span class="text-[#b38057]">Conciencia.</span>
+          </h1>
+          <p
+            class="text-lg text-[#1f3e33]/80 font-medium mb-8 max-w-md border-l-4 border-[#b38057] pl-4"
+          >
+            20% Materiales Renovables. 5% para Caridad. Un zapato para ti, un
+            futuro para el planeta.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="html/tienda.html"
+              class="bg-[#1f3e33] text-white px-10 py-4 rounded-full font-bold uppercase text-[11px] tracking-widest shadow-2xl hover:bg-[#b38057] transition-all transform hover:-translate-y-1"
+            >
+              Explorar Tienda
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="relative -mt-16 z-20 max-w-5xl mx-auto px-6">
+      <div
+        class="bg-[#f6f4eb] rounded-[3rem] shadow-xl p-10 border border-white/60 backdrop-blur-md"
+      >
+        <h2
+          class="text-center text-[#1f3e33] font-bold text-sm uppercase tracking-[0.4em] mb-8"
+        >
+          Tu Compra, Nuestro Impacto
+        </h2>
+        <div class="flex flex-wrap justify-around items-center gap-8">
+          <div class="flex flex-col items-center group cursor-help">
+            <div
+              class="bg-white p-4 rounded-2xl shadow-sm group-hover:shadow-md group-hover:-translate-y-2 transition-all duration-300"
+            >
+              <img
+                src="img/organigicicon-removebg-preview.png"
+                alt="Eco"
+                class="w-12 h-12 object-contain"
+              />
+            </div>
+            <span class="mt-4 text-[#1f3e33] font-bold text-sm"
+              >20% Ecofriendly</span
+            >
+          </div>
+
+          <div class="flex flex-col items-center group cursor-help">
+            <div
+              class="bg-white p-4 rounded-2xl shadow-sm group-hover:shadow-md group-hover:-translate-y-2 transition-all duration-300"
+            >
+              <img
+                src="img/caritatibeicon-removebg-preview.png"
+                alt="Caridad"
+                class="w-12 h-12 object-contain"
+              />
+            </div>
+            <span class="mt-4 text-[#1f3e33] font-bold text-sm"
+              >5% Caridad</span
+            >
+          </div>
+
+          <div class="flex flex-col items-center group cursor-pointer">
+            <div
+              class="bg-white p-4 rounded-2xl shadow-sm group-hover:shadow-md group-hover:-translate-y-2 transition-all duration-300"
+            >
+              <img
+                src="img/iconshoes-removebg-preview.png"
+                alt="Estilos"
+                class="w-16 h-12 object-contain"
+              />
+            </div>
+            <span class="mt-4 text-[#1f3e33] font-bold text-sm"
+              >Otros Estilos</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="pt-32 pb-24 bg-[#f9f8f4]">
+      <div class="max-w-7xl mx-auto px-6">
+        <div
+          class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4"
+        >
+          <div>
+            <h2 class="text-3xl font-black text-[#1f3e33] uppercase">
+              Productos Destacados
+            </h2>
+            <div class="w-20 h-1.5 bg-[#b38057] mt-2"></div>
+          </div>
+          <a
+            href="html/tienda.html"
+            class="text-[#b38057] font-bold text-sm hover:underline uppercase tracking-widest transition-colors"
+            >Ver catálogo completo →</a
+          >
+        </div>
+
+        <div id="home-products-grid" class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div class="col-span-full text-center py-20 text-gray-400 font-bold uppercase tracking-widest animate-pulse">
+            Cargando colecciones...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-white border-y border-gray-100">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2
+          class="text-[#1f3e33] font-bold text-xl uppercase tracking-[0.3em] mb-12"
+        >
+          Nuestras Marcas
+        </h2>
+
+        <div
+          class="flex flex-wrap justify-center items-center gap-6 md:gap-10 opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-700"
+        >
+          <img
+            src="img/adidas.jpg"
+            alt="Adidas"
+            class="w-20 h-20 rounded-full object-cover border-2 border-transparent hover:border-[#b38057] transition-all cursor-pointer shadow-sm hover:shadow-md"
+          />
+          <img
+            src="img/under_armour.jpg"
+            alt="Under Armour"
+            class="w-20 h-20 rounded-full object-cover border-2 border-transparent hover:border-[#b38057] transition-all cursor-pointer shadow-sm hover:shadow-md"
+          />
+          <img
+            src="img/puma.jpg"
+            alt="Puma"
+            class="w-20 h-20 rounded-full object-cover border-2 border-transparent hover:border-[#b38057] transition-all cursor-pointer shadow-sm hover:shadow-md"
+          />
+          <img
+            src="img/reebook.jpg"
+            alt="Reebok"
+            class="w-20 h-20 rounded-full object-cover border-2 border-transparent hover:border-[#b38057] transition-all cursor-pointer shadow-sm hover:shadow-md"
+          />
+          <img
+            src="img/Nike.jpg"
+            alt="Nike"
+            class="w-20 h-20 rounded-full object-cover border-2 border-transparent hover:border-[#b38057] transition-all cursor-pointer shadow-sm hover:shadow-md"
+          />
+          <img
+            src="img/Converse.jpg"
+            alt="Converse"
+            class="w-20 h-20 rounded-full object-cover border-2 border-transparent hover:border-[#b38057] transition-all cursor-pointer shadow-sm hover:shadow-md"
+          />
+          <img
+            src="img/NB.jpg"
+            alt="New Balance"
+            class="w-20 h-20 rounded-full object-cover border-2 border-transparent hover:border-[#b38057] transition-all cursor-pointer shadow-sm hover:shadow-md"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="relative py-24 bg-[#f9f8f4] overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none opacity-[0.03]">
+        <img
+          src="img/lefpa.jpg"
+          alt="Textura Hojas"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <h2
+          class="text-center text-[#1f3e33] font-black text-2xl md:text-3xl uppercase tracking-[0.2em] mb-16"
+        >
+          Más que solo Ecosneakers
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <a
+            href="#"
+            class="flex flex-col items-center group cursor-pointer outline-none focus:ring-2 focus:ring-[#b38057] rounded-3xl p-2 transition-all"
+          >
+            <div
+              class="w-full aspect-[4/3] rounded-[2rem] overflow-hidden bg-gray-200 mb-8 shadow-sm group-hover:shadow-2xl transition-all duration-500 relative"
+            >
+              <img
+                src="img/portada2.png"
+                alt="Colección de Botas"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-[#1f3e33]/0 group-hover:bg-[#1f3e33]/10 transition-colors duration-500"
+              ></div>
+            </div>
+            <h3
+              class="text-xl font-black text-[#1f3e33] uppercase mb-2 tracking-wider group-hover:text-[#b38057] transition-colors"
+            >
+              Botas
+            </h3>
+            <p
+              class="text-gray-500 text-xs mb-6 font-medium tracking-widest italic"
+            >
+              Resistencia y Estilo
+            </p>
+            <button
+              class="px-8 py-3 border-[1.5px] border-[#b38057] text-[#b38057] text-[10px] font-bold uppercase tracking-widest rounded-full group-hover:bg-[#b38057] group-hover:text-white transition-all duration-300"
+            >
+              Ver Colección
+            </button>
+          </a>
+
+          <a
+            href="#"
+            class="flex flex-col items-center group cursor-pointer outline-none focus:ring-2 focus:ring-[#b38057] rounded-3xl p-2 transition-all"
+          >
+            <div
+              class="w-full aspect-[4/3] rounded-[2rem] overflow-hidden bg-gray-200 mb-8 shadow-sm group-hover:shadow-2xl transition-all duration-500 relative"
+            >
+              <img
+                src="img/portada2.png"
+                alt="Colección de Deportivos"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-[#1f3e33]/0 group-hover:bg-[#1f3e33]/10 transition-colors duration-500"
+              ></div>
+            </div>
+            <h3
+              class="text-xl font-black text-[#1f3e33] uppercase mb-2 tracking-wider group-hover:text-[#b38057] transition-colors"
+            >
+              Deportivos
+            </h3>
+            <p
+              class="text-gray-500 text-xs mb-6 font-medium tracking-widest italic"
+            >
+              Máximo Rendimiento
+            </p>
+            <button
+              class="px-8 py-3 border-[1.5px] border-[#b38057] text-[#b38057] text-[10px] font-bold uppercase tracking-widest rounded-full group-hover:bg-[#b38057] group-hover:text-white transition-all duration-300"
+            >
+              Ver Colección
+            </button>
+          </a>
+
+          <a
+            href="#"
+            class="flex flex-col items-center group cursor-pointer outline-none focus:ring-2 focus:ring-[#b38057] rounded-3xl p-2 transition-all"
+          >
+            <div
+              class="w-full aspect-[4/3] rounded-[2rem] overflow-hidden bg-gray-200 mb-8 shadow-sm group-hover:shadow-2xl transition-all duration-500 relative"
+            >
+              <img
+                src="img/portada2.png"
+                alt="Colección de Sandalias"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+              <div
+                class="absolute inset-0 bg-[#1f3e33]/0 group-hover:bg-[#1f3e33]/10 transition-colors duration-500"
+              ></div>
+            </div>
+            <h3
+              class="text-xl font-black text-[#1f3e33] uppercase mb-2 tracking-wider group-hover:text-[#b38057] transition-colors"
+            >
+              Sandalias
+            </h3>
+            <p
+              class="text-gray-500 text-xs mb-6 font-medium tracking-widest italic"
+            >
+              Comodidad Diaria
+            </p>
+            <button
+              class="px-8 py-3 border-[1.5px] border-[#b38057] text-[#b38057] text-[10px] font-bold uppercase tracking-widest rounded-full group-hover:bg-[#b38057] group-hover:text-white transition-all duration-300"
+            >
+              Ver Colección
+            </button>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col items-center mb-16 text-center">
+          <h2
+            class="text-[#1f3e33] font-black text-2xl uppercase tracking-[0.3em]"
+          >
+            Tu compra salva vidas
+          </h2>
+          <div class="w-24 h-1 bg-[#b38057] mt-6"></div>
+          <p
+            class="text-gray-500 text-xs mt-6 uppercase tracking-widest font-bold"
+          >
+            Cada par aporta un 5% a estas causas
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 gap-4 h-[auto] md:h-[400px]"
+        >
+          <div
+            class="relative group overflow-hidden rounded-2xl h-64 md:h-full shadow-sm"
+          >
+            <img
+              src="img/green.png"
+              alt="Reforestación"
+              class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-[#1f3e33]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4"
+            >
+              <p
+                class="text-white text-[11px] font-bold uppercase tracking-widest text-center"
+              >
+                Reforestación Activa
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="relative group overflow-hidden rounded-2xl h-64 md:h-full md:mt-8 shadow-sm"
+          >
+            <img
+              src="img/educacionimg.png"
+              alt="Educación"
+              class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-[#b38057]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4"
+            >
+              <p
+                class="text-white text-[11px] font-bold uppercase tracking-widest text-center"
+              >
+                Educación Infantil
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="relative group overflow-hidden rounded-2xl h-64 md:h-full shadow-sm"
+          >
+            <img
+              src="img/aguapotable.png"
+              alt="Agua potable"
+              class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-[#1f3e33]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4"
+            >
+              <p
+                class="text-white text-[11px] font-bold uppercase tracking-widest text-center"
+              >
+                Acceso a Agua Limpia
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="relative group overflow-hidden rounded-2xl h-64 md:h-full md:mt-8 shadow-sm"
+          >
+            <img
+              src="img/tortuga.png"
+              alt="Vida Marina"
+              class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-[#b38057]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4"
+            >
+              <p
+                class="text-white text-[11px] font-bold uppercase tracking-widest text-center"
+              >
+                Protección de Océanos
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-20 text-center max-w-3xl mx-auto">
+          <p
+            class="text-[#1f3e33] text-sm md:text-base italic font-medium leading-relaxed"
+          >
+            "En Econsole, creemos que la moda no debe costar la tierra ni la
+            dignidad humana. Colaboramos directamente con organizaciones que
+            transforman cada par de zapatos en una oportunidad de vida."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <script type="module">
+      import { db } from './js/firebase-config.js';
+      import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        const grid = document.getElementById('home-products-grid');
+        
+        try {
+          const q = query(collection(db, "products"), where("showOnHome", "==", true));
+          const querySnapshot = await getDocs(q);
+          
+          if (querySnapshot.empty) {
+            grid.innerHTML = '<div class="col-span-full text-center text-gray-500 font-bold uppercase tracking-widest py-10">Próximamente nuevos productos...</div>';
+            return;
+          }
+          
+          grid.innerHTML = '';
+          
+          querySnapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            if (data.isActive === false) return; // Hide inactive products
+
+            const id = docSnap.id;
+            
+            // Calculate total stock
+            const totalStock = data.stock ? (
+              (data.stock["38"]||0) + (data.stock["39"]||0) + 
+              (data.stock["40"]||0) + (data.stock["41"]||0) + 
+              (data.stock["42"]||0) + (data.stock["43"]||0)
+            ) : 0;
+            const isOutOfStock = totalStock === 0;
+
+            let badgeHtml = '';
+            if (isOutOfStock) {
+              badgeHtml = `
+                <div class="absolute top-4 left-4 z-10 pointer-events-none">
+                  <span class="bg-gray-800 text-white text-[10px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-md">Agotado</span>
+                </div>
+              `;
+            } else if (data.badge) {
+              badgeHtml = `
+                <div class="absolute top-4 left-4 z-10 pointer-events-none">
+                  <span class="bg-[#1f3e33] text-white text-[10px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-md">${data.badge}</span>
+                </div>
+              `;
+            }
+
+            const imageClass = isOutOfStock 
+              ? "w-full h-full object-cover rounded-lg pointer-events-none grayscale opacity-50"
+              : "w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 rounded-lg pointer-events-none";
+
+            const buttonHtml = isOutOfStock
+              ? `<button class="w-full bg-gray-300 text-gray-500 py-4 rounded-xl font-bold uppercase text-[11px] tracking-[0.2em] cursor-not-allowed">Agotado</button>`
+              : `<button onclick="window.location.href='html/producto.html?id=${id}'" class="w-full bg-[#1f3e33] text-white py-4 rounded-xl font-bold uppercase text-[11px] tracking-[0.2em] hover:bg-[#b38057] transition-colors duration-300">Descubrir</button>`;
+
+            const div = document.createElement('div');
+            div.className = "bg-white group rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500";
+            div.innerHTML = `
+              <div class="relative overflow-hidden aspect-square bg-gray-100 p-8 flex items-center justify-center cursor-pointer" onclick="window.location.href='html/producto.html?id=${id}'">
+                ${badgeHtml}
+                <img src="${data.image}" alt="${data.name}" class="${imageClass}" />
+                <div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+              </div>
+              <div class="p-8 text-center flex flex-col justify-between h-48">
+                <div>
+                  <h3 class="text-xl font-bold text-[#1f3e33] mb-1 uppercase tracking-tight">${data.name}</h3>
+                  <p class="text-[#b38057] font-semibold text-sm mb-2 uppercase tracking-widest text-[10px]">${data.brand}</p>
+                  <p class="text-lg font-black text-[#1f3e33] mb-4">Bs. ${data.price.toFixed(2)}</p>
+                </div>
+                ${buttonHtml}
+              </div>
+            `;
+            grid.appendChild(div);
+          });
+        } catch (error) {
+          console.error("Error loading home products:", error);
+          grid.innerHTML = '<div class="col-span-full text-center text-red-500">Error cargando productos.</div>';
+        }
+      });
+    </script>
+    <script>
+      // Mobile Menu Logic
+      const menuToggle = document.getElementById('menu-toggle');
+      const menuClose = document.getElementById('menu-close');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.remove('translate-x-full');
+      });
+
+      menuClose.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+      });
+
+      // Close menu when clicking on a link
+      const mobileLinks = mobileMenu.querySelectorAll('nav a');
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('translate-x-full');
+        });
+      });
+
+      // Reveal Animations on Scroll
+      const observerOptions = {
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, observerOptions);
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Tag elements for reveal
+        const sections = document.querySelectorAll('section, .featured-grid > div');
+        sections.forEach(el => {
+          el.classList.add('reveal');
+          observer.observe(el);
+        });
+      });
+    </script>
+    <script src="js/footer.js"></script>
+  </body>
+</html>

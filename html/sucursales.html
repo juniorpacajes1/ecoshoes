@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sucursales | Econsole</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <style>body { font-family: "Inter", sans-serif; background-color: #f9f8f4; }</style>
+  </head>
+  <body class="bg-[#f9f8f4]">
+    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+        <a href="../index.html" class="flex items-center space-x-3 group">
+          <img src="../img/econsole logo.png" alt="logo" class="w-16 h-auto group-hover:scale-105 transition-transform" />
+          <span class="text-2xl font-black text-[#1f3e33] uppercase tracking-tighter">econsole</span>
+        </a>
+        <div class="hidden md:flex space-x-8 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500">
+          <a href="../index.html" class="hover:text-[#1f3e33] transition-colors">Inicio</a>
+          <a href="tienda.html" class="hover:text-[#1f3e33] transition-colors">Tienda</a>
+          <a href="materiales.html" class="hover:text-[#1f3e33] transition-colors">Materiales</a>
+          <a href="impacto.html" class="hover:text-[#1f3e33] transition-colors">Impacto Social</a>
+        </div>
+      </div>
+    </nav>
+    <main class="max-w-4xl mx-auto px-6 pt-32 pb-24 text-center">
+      <h1 class="text-[#1f3e33] font-black text-4xl uppercase mb-6 tracking-widest">Nuestras Sucursales</h1>
+      <div class="w-20 h-1.5 bg-[#b38057] mx-auto mb-10"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <h3 class="text-[#1f3e33] font-bold text-xl uppercase mb-2">Tienda Central</h3>
+          <p class="text-gray-500 mb-4">Av. San Martín Esq. 4to Anillo, Equipetrol<br/>Santa Cruz de la Sierra, Bolivia</p>
+          <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Abierto</span>
+        </div>
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+          <h3 class="text-[#1f3e33] font-bold text-xl uppercase mb-2">Las Brisas</h3>
+          <p class="text-gray-500 mb-4">Centro Comercial Las Brisas, 1er Piso<br/>Santa Cruz de la Sierra, Bolivia</p>
+          <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Abierto</span>
+        </div>
+      </div>
+    </main>
+    <script src="../js/footer.js"></script>
+  </body>
+</html>

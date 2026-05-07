@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión | Econsole</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <style>body { font-family: "Inter", sans-serif; background-color: #f9f8f4; }</style>
+  </head>
+  <body class="bg-[#f9f8f4] min-h-screen flex flex-col">
+    <nav class="w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+        <a href="../index.html" class="flex items-center space-x-3 group">
+          <img src="../img/econsole logo.png" alt="logo" class="w-16 h-auto group-hover:scale-105 transition-transform" />
+          <span class="text-2xl font-black text-[#1f3e33] uppercase tracking-tighter">econsole</span>
+        </a>
+        <div class="hidden md:flex space-x-8 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500">
+          <a href="../index.html" class="hover:text-[#1f3e33] transition-colors">Volver al Inicio</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center p-6">
+      <div class="w-full max-w-md bg-white rounded-[2rem] shadow-xl border border-gray-100 p-10 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-2 bg-[#b38057]"></div>
+        
+        <h1 class="text-[#1f3e33] font-black text-3xl uppercase mb-2 tracking-widest text-center">Bienvenido</h1>
+        <p class="text-gray-500 text-sm text-center mb-8 font-medium">Ingresa a tu cuenta para continuar</p>
+
+        <form id="loginForm" class="space-y-6">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-widest mb-2">Correo Electrónico</label>
+            <input type="email" id="email" required class="w-full bg-[#f9f8f4] border border-gray-200 text-sm rounded-xl focus:ring-2 focus:ring-[#b38057] focus:border-transparent outline-none px-4 py-3 font-medium transition-all" placeholder="tucorreo@ejemplo.com">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-widest mb-2">Contraseña</label>
+            <input type="password" id="password" required class="w-full bg-[#f9f8f4] border border-gray-200 text-sm rounded-xl focus:ring-2 focus:ring-[#b38057] focus:border-transparent outline-none px-4 py-3 font-medium transition-all" placeholder="••••••••">
+          </div>
+
+          <div id="error-msg" class="text-red-500 text-xs font-bold text-center hidden">Credenciales inválidas.</div>
+
+          <button type="submit" class="w-full bg-[#1f3e33] text-white py-4 rounded-xl font-bold uppercase text-xs tracking-[0.2em] hover:bg-[#b38057] transition-colors duration-300 mt-4 shadow-lg shadow-[#1f3e33]/20">
+            Ingresar
+          </button>
+        </form>
+
+        <p class="text-center text-sm text-gray-500 mt-8 font-medium">
+          ¿No tienes una cuenta? <a href="registro.html" class="text-[#b38057] font-bold hover:underline">Regístrate aquí</a>
+        </p>
+      </div>
+    </main>
+
+    <script type="module">
+      import { auth } from '../js/firebase-config.js';
+      import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const errorMsg = document.getElementById('error-msg');
+
+        try {
+          const userCredential = await signInWithEmailAndPassword(auth, email, password);
+          
+          if (email === "admin@econsole.com") {
+            const { doc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js");
+            await setDoc(doc(auth.app.options.db || (await import('../js/firebase-config.js')).db, "users", userCredential.user.uid), { role: "admin" }, { merge: true });
+          }
+
+          window.location.href = email === "admin@econsole.com" ? 'admin.html' : '../index.html'; // Redirigir al admin si es admin
+        } catch (error) {
+          errorMsg.textContent = "Error: " + error.message;
+          if (error.code === 'auth/invalid-credential') {
+             errorMsg.textContent = "Correo o contraseña incorrectos.";
+          }
+          errorMsg.classList.remove('hidden');
+        }
+      });
+    </script>
+  </body>
+</html>
